@@ -67,7 +67,7 @@ Rosé Pine's syntax colors, set on a calm canvas.
 | Role | Name | Dark | Light |
 |---|---|---|---|
 | Background | `base` | `#000000` | `#ffffff` |
-| Text, variables | `text` | `#c3c0b4` | `#393a34` |
+| Text, variables | `text` | `#cbc8bc` | `#393a34` |
 | Comments | `muted` | `#6d7d6d` | `#748374` |
 | Keywords | `leaf` | `#5da07a` | `#1e754f` |
 | Strings, numbers | `gold` | `#b59f6f` | `#946a2b` |
