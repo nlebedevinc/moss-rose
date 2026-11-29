@@ -5,7 +5,7 @@
 <h1 align="center">Moss Rose</h1>
 
 <p align="center">
-  Rosé Pine's syntax colors on a calm black or white canvas.<br>
+  Muted rose and moss hues on pure black or white.<br>
   Dark and light, for Ghostty, VS Code and Neovim.
 </p>
 
@@ -56,7 +56,7 @@ git clone https://github.com/nlebedevinc/moss-rose.git ~/dev/moss-rose
 
 ## The idea
 
-Rosé Pine's syntax colors, set on a calm canvas.
+Muted rose and moss hues, set on pure black or white.
 
 - **Rosé Pine** has the syntax colors: gold strings, rose functions, foam types, iris
   parameters. Moss Rose keeps those hues and roles.

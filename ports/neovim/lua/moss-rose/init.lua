@@ -1,4 +1,4 @@
--- Moss Rose: Rosé Pine syntax colors on a calm black or white canvas.
+-- Moss Rose: Muted rose and moss hues on pure black or white.
 local M = {}
 
 M.options = {
