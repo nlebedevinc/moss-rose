@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Moss Rose</title>
+  <rect width="256" height="256" rx="56" fill="#000000"/>
+
+  <!-- stem and leaf -->
+  <path d="M128 140 C 128 170, 122 192, 112 222" fill="none" stroke="#4d9375" stroke-width="7" stroke-linecap="round"/>
+  <path d="M121 188 C 104 166, 76 162, 54 176 C 70 200, 100 206, 121 188 Z" fill="#5da07a"/>
+  <path d="M121 188 C 100 182, 80 180, 62 178" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- rose head: three rings of petals, outer darkest -->
+  <g transform="translate(128 100)" stroke="#000000" stroke-width="4">
+    <g fill="#9c767c">
+      <circle cx="0" cy="-34" r="28"/>
+      <circle cx="32.3" cy="-10.5" r="28"/>
+      <circle cx="20" cy="27.5" r="28"/>
+      <circle cx="-20" cy="27.5" r="28"/>
+      <circle cx="-32.3" cy="-10.5" r="28"/>
+    </g>
+    <g fill="#cc9ba2">
+      <circle cx="0" cy="20" r="21"/>
+      <circle cx="19" cy="6.2" r="21"/>
+      <circle cx="11.8" cy="-16.2" r="21"/>
+      <circle cx="-11.8" cy="-16.2" r="21"/>
+      <circle cx="-19" cy="6.2" r="21"/>
+    </g>
+    <circle r="15" fill="#e2bfc4"/>
+    <path d="M0 0 C 6 -2, 7 -8, 1 -9 C -7 -10, -11 -2, -8 5 C -5 12, 6 13, 11 6" fill="none" stroke="#9c767c" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
