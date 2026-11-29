@@ -6,20 +6,35 @@
 </p>
 
 <p align="center">
-  <img src="assets/editor-dark.png" alt="Moss Rose, dark variant, in an editor" width="860">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/editor-light.png">
+    <img src="assets/editor-dark.png" alt="Moss Rose in an editor" width="860">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/terminal-light.png">
+    <img src="assets/terminal-dark.png" alt="Moss Rose in a terminal" width="860">
+  </picture>
 </p>
 
 <details>
-<summary>Light variant and terminal</summary>
+<summary>The other variant</summary>
 <br>
 <p align="center">
-  <img src="assets/editor-light.png" alt="Moss Rose Light in an editor" width="860">
-  <img src="assets/terminal-dark.png" alt="Moss Rose in a terminal" width="860">
-  <img src="assets/terminal-light.png" alt="Moss Rose Light in a terminal" width="860">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/editor-dark.png">
+    <img src="assets/editor-light.png" alt="Moss Rose, other variant, in an editor" width="860">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/terminal-dark.png">
+    <img src="assets/terminal-light.png" alt="Moss Rose, other variant, in a terminal" width="860">
+  </picture>
 </p>
 </details>
 
-<p align="center"><sub>Images are rendered from <a href="docs/preview.html">docs/preview.html</a>, which also shows sixteen languages and file formats.</sub></p>
+<p align="center"><sub>Screenshots follow your GitHub theme. They are rendered from <a href="docs/preview.html">docs/preview.html</a>, which also shows sixteen languages and file formats.</sub></p>
 
 ## Install
 
