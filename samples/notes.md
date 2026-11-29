@@ -1,6 +1,6 @@
 # Moss Rose
 
-Rosé Pine's *syntax hues* on a **Vitesse** canvas. See the [preview](preview.html).
+Rosé Pine's *syntax hues* on a **calm** canvas. See the [preview](preview.html).
 
 ## Install
 

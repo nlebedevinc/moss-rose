@@ -2,7 +2,7 @@
   "name": "moss-rose",
   "version": "0.2.0",
   "private": true,
-  "description": "Rosé Pine syntax hues on a Vitesse canvas.",
+  "description": "Rosé Pine syntax colors on a calm black or white canvas.",
   "engines": { "vscode": "^1.80.0" },
   "contributes": {
     "themes": [
