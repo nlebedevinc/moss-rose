@@ -4,7 +4,7 @@
 def theme_file(t) -> str:
     p = t.colors
     lines = [
-        f"# {t.name}: Muted rose and moss hues on pure black or white.",
+        f"# {t.name}: Muted rose and moss hues on quiet canvases.",
         "# Generated from palette.toml by tools/build.py.",
         "",
     ]

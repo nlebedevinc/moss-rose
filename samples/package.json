@@ -2,7 +2,7 @@
   "name": "moss-rose",
   "version": "0.2.0",
   "private": true,
-  "description": "Muted rose and moss hues on pure black or white.",
+  "description": "Muted rose and moss hues on quiet canvases.",
   "engines": { "vscode": "^1.80.0" },
   "contributes": {
     "themes": [

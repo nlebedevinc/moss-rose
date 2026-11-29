@@ -5,7 +5,7 @@
 <h1 align="center">Moss Rose</h1>
 
 <p align="center">
-  Muted rose and moss hues on pure black or white.<br>
+  Muted rose and moss hues on quiet canvases.<br>
   Two themes: <b>Moss Rose</b> and <b>Moss Rose Light</b>.
 </p>
 

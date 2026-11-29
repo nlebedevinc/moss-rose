@@ -1,4 +1,4 @@
--- Moss Rose: Muted rose and moss hues on pure black or white.
+-- Moss Rose: Muted rose and moss hues on quiet canvases.
 local M = {}
 
 M.options = {
