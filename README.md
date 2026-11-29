@@ -1,7 +1,7 @@
 <h1 align="center">Moss Rose</h1>
 
 <p align="center">
-  Rosé Pine's syntax colors on a Vitesse canvas.<br>
+  Rosé Pine's syntax colors on a calm black or white canvas.<br>
   Dark and light, for Ghostty, VS Code and Neovim.
 </p>
 
@@ -52,12 +52,12 @@ git clone https://github.com/nlebedevinc/moss-rose.git ~/dev/moss-rose
 
 ## The idea
 
-Two themes, each good at a different thing.
+Rosé Pine's syntax colors, set on a calm canvas.
 
-- **Vitesse** has the calm canvas: a neutral background, flat panels with hairline borders,
-  and one green accent. Moss Rose takes all of that, including the green for keywords.
 - **Rosé Pine** has the syntax colors: gold strings, rose functions, foam types, iris
   parameters. Moss Rose keeps those hues and roles.
+- **The canvas** is pure black in the dark variant and pure white in the light one, with
+  flat panels, hairline borders and one green accent, which also colors keywords.
 - The accents are held to one narrow band of brightness and saturation, a step quieter
   than the text, so no color shouts over the others.
 - Red means something is wrong. It is used for errors and deletions and nowhere else.
@@ -111,8 +111,7 @@ picked up automatically; `tools/ports/ghostty.py` is the shortest example.
 
 ## Credits
 
-Built on the palettes of [Rosé Pine](https://rosepinetheme.com) and
-[Vitesse](https://github.com/antfu/vscode-theme-vitesse).
+Built on the palette of [Rosé Pine](https://rosepinetheme.com).
 
 ## License
 
