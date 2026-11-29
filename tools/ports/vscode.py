@@ -377,7 +377,7 @@ def tokens(t) -> list:
             "punctuation", "meta.brace", "delimiter", "punctuation.separator", "punctuation.terminator",
             "punctuation.accessor", "punctuation.definition.tag"], subtle),
         rule("Strings", ["string", "string.template", "attribute.value"], gold),
-        rule("String quotes (dimmed, as in Vitesse)", [
+        rule("String quotes (dimmed)", [
             "punctuation.definition.string", "punctuation.definition.string.begin",
             "punctuation.definition.string.end"], alpha(gold, "99")),
         rule("String escapes", ["constant.character.escape", "constant.other.placeholder"], rose),

@@ -4,7 +4,7 @@
 def theme_file(t) -> str:
     p = t.colors
     lines = [
-        f"# {t.name}: Rosé Pine syntax hues on a Vitesse canvas.",
+        f"# {t.name}: Rosé Pine syntax colors on a calm black or white canvas.",
         "# Generated from palette.toml by tools/build.py.",
         "",
     ]

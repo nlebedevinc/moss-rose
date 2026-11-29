@@ -1,4 +1,4 @@
--- Moss Rose: Rosé Pine syntax hues on a Vitesse canvas, dark and light.
+-- Moss Rose: Rosé Pine syntax colors on a calm black or white canvas.
 local M = {}
 
 M.options = {

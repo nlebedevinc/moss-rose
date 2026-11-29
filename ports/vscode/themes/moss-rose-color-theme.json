@@ -458,7 +458,7 @@
       }
     },
     {
-      "name": "String quotes (dimmed, as in Vitesse)",
+      "name": "String quotes (dimmed)",
       "scope": [
         "punctuation.definition.string",
         "punctuation.definition.string.begin",
