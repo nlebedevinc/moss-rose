@@ -12,6 +12,25 @@
   "categories": [
     "Themes"
   ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "dark",
+    "light",
+    "dark theme",
+    "light theme",
+    "black",
+    "minimal",
+    "muted",
+    "rose",
+    "green",
+    "moss",
+    "rose pine"
+  ],
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
   "contributes": {
     "themes": [
       {
