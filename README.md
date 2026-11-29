@@ -38,7 +38,7 @@
 </p>
 </details>
 
-<p align="center"><sub>More in the preview: <a href="docs/preview.html">docs/preview.html</a> shows sixteen languages and file formats, in dark and light. Open it from your clone.</sub></p>
+<p align="center"><sub>More in the <a href="https://nlebedevinc.github.io/moss-rose/preview.html">live preview</a>: sixteen languages and file formats, in dark and light.</sub></p>
 
 ## Install
 
