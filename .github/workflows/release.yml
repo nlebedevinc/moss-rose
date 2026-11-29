@@ -1,0 +1,79 @@
+# Publishes a release when a version tag is pushed:
+#
+#   1. bump "version" in ports/vscode/package.json and commit
+#   2. git tag v0.3.0 && git push origin main v0.3.0
+#
+# The VS Code extension goes to the Visual Studio Marketplace (secret VSCE_PAT)
+# and Open VSX (secret OVSX_PAT). A marketplace whose secret is not set is
+# skipped. The .vsix and the Ghostty themes are attached to a GitHub Release.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Check the tag matches the extension version
+        run: |
+          version=$(node -p "require('./ports/vscode/package.json').version")
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match ports/vscode/package.json version $version"
+            exit 1
+          fi
+
+      - name: Check the ports are built from palette.toml
+        run: |
+          python3 tools/build.py
+          if ! git diff --quiet; then
+            git diff --stat
+            echo "::error::Ports are out of date. Run python3 tools/build.py and commit the result."
+            exit 1
+          fi
+
+      - name: Package the VS Code extension
+        working-directory: ports/vscode
+        run: |
+          cp ../../LICENSE .
+          npx --yes @vscode/vsce@3 package --no-dependencies --out "../../moss-rose-${TAG#v}.vsix"
+
+      - name: Publish to the Visual Studio Marketplace
+        if: env.VSCE_PAT != ''
+        run: npx --yes @vscode/vsce@3 publish --no-dependencies --packagePath "moss-rose-${TAG#v}.vsix" --pat "$VSCE_PAT"
+
+      - name: Publish to Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx publish "moss-rose-${TAG#v}.vsix" --pat "$OVSX_PAT"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --title "Moss Rose ${TAG#v}" --generate-notes \
+            "moss-rose-${TAG#v}.vsix" \
+            "ports/ghostty/themes/moss-rose#Ghostty theme: moss-rose" \
+            "ports/ghostty/themes/moss-rose-light#Ghostty theme: moss-rose-light"
