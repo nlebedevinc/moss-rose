@@ -38,12 +38,7 @@
 </p>
 </details>
 
-<p align="center"><sub>Screenshots follow your GitHub theme.</sub></p>
-
-> [!TIP]
-> **See it with your own languages.** [`docs/preview.html`](docs/preview.html) shows Moss Rose on
-> sixteen languages and file formats, with a switch between dark and light. GitHub only shows
-> its source, so open it from your clone: `open docs/preview.html` on macOS, `xdg-open` on Linux.
+<p align="center"><sub>More in the preview: <a href="docs/preview.html">docs/preview.html</a> shows sixteen languages and file formats, in dark and light. Open it from your clone.</sub></p>
 
 ## Install
 
