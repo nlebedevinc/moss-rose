@@ -29,7 +29,7 @@ hl_med  = "#1e1e1e"  # selected rows
 hl_high = "#303030"  # scrollbar thumbs, ANSI black
 select  = "#172c23"  # selection: pine at 30% over base
 # text
-text    = "#c3c0b4"  # Vitesse's warm white, dimmed
+text    = "#cbc8bc"  # Vitesse's warm white, dimmed
 soft    = "#b3b0a4"  # sidebar, status bar, title bar (as Vitesse: near text)
 subtle  = "#8c8c7f"  # punctuation, operators, inactive tabs
 muted   = "#6d7d6d"  # comments: Vitesse's green-grey
