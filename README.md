@@ -52,7 +52,7 @@ git clone https://github.com/nlebedevinc/moss-rose.git ~/dev/moss-rose
 |---|---|---|
 | Ghostty | `moss-rose`, `moss-rose-light` | [ports/ghostty](ports/ghostty/README.md) |
 | VS Code | Moss Rose, Moss Rose Light | [ports/vscode](ports/vscode/README.md) |
-| Neovim 0.9+ | `moss-rose` (follows `background`), `moss-rose-light` | [ports/neovim](ports/neovim/README.md) |
+| Neovim 0.9+ | `moss-rose` (follows `background`), `moss-rose-light` | Install [`nlebedevinc/moss-rose.nvim`](https://github.com/nlebedevinc/moss-rose.nvim) with your plugin manager |
 
 ## The idea
 

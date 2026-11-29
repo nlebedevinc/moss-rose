@@ -1,38 +1,71 @@
-# Moss Rose for Neovim
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nlebedevinc/moss-rose/main/ports/vscode/icon.png" alt="Moss Rose logo" width="96">
+</p>
 
-Needs Neovim 0.9 or newer. The plugin lives in this folder, not at the repository root,
-so point your plugin manager at the folder.
+<h1 align="center">moss-rose.nvim</h1>
 
-With lazy.nvim and a local checkout:
+<p align="center">
+  Muted rose and moss hues on quiet canvases.<br>
+  A dark and light colorscheme for Neovim 0.9+.
+</p>
+
+![Moss Rose](https://raw.githubusercontent.com/nlebedevinc/moss-rose/main/assets/editor-dark.png)
+
+## Install
+
+With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  dir = "~/dev/moss-rose/ports/neovim",  -- your clone of this repository,
-  name = "moss-rose",
+  "nlebedevinc/moss-rose.nvim",
   lazy = false,
   priority = 1000,
   config = function()
-    require("moss-rose").setup({
-      variant = "auto",        -- follows 'background'; or "dark" / "light"
-      transparent = false,     -- true: let the terminal background show through
-      italic_comments = true,
-      overrides = {},          -- e.g. { Comment = { fg = "#888888" } }
-    })
     vim.cmd.colorscheme("moss-rose")
   end,
 }
 ```
 
-Without a plugin manager:
+With any other plugin manager, install `nlebedevinc/moss-rose.nvim` and run
+`:colorscheme moss-rose`.
+
+## Variants
+
+- `:colorscheme moss-rose` follows `'background'`: dark on dark, light on light.
+- `:colorscheme moss-rose-light` always uses the light variant.
+
+## Options
+
+Call `setup` before loading the colorscheme. These are the defaults:
 
 ```lua
-vim.opt.rtp:prepend(vim.fn.expand("~/dev/moss-rose/ports/neovim"))
+require("moss-rose").setup({
+  variant = "auto",        -- follows 'background'; or "dark" / "light"
+  transparent = false,     -- true: let the terminal background show through
+  italic_comments = true,
+  overrides = {},          -- e.g. { Comment = { fg = "#888888" } }
+})
 vim.cmd.colorscheme("moss-rose")
 ```
 
-`:colorscheme moss-rose` follows `'background'`; `:colorscheme moss-rose-light` forces the
-light variant. A lualine theme is included:
-`require("lualine").setup({ options = { theme = "moss-rose" } })`.
+## What it covers
 
-`lua/moss-rose/palettes/` is generated from `palette.toml`. Which highlight group gets
-which color is hand-written in `lua/moss-rose/init.lua`.
+Tree-sitter and LSP semantic highlights, diagnostics, diffs, and the terminal's 16 colors.
+Plugins: blink.cmp, nvim-cmp, telescope, fzf-lua, gitsigns, which-key, snacks, noice,
+mason, lazy, indent-blankline, mini, nvim-tree and neo-tree.
+
+A lualine theme is included:
+
+```lua
+require("lualine").setup({ options = { theme = "moss-rose" } })
+```
+
+## Other apps
+
+Moss Rose is also available for Ghostty and VS Code. Everything is built from one palette
+in [nlebedevinc/moss-rose](https://github.com/nlebedevinc/moss-rose), and this repository
+is kept in sync from there, so please open issues and pull requests in that repository.
+
+## License
+
+MIT

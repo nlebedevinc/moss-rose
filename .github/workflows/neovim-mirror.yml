@@ -1,0 +1,74 @@
+# Keeps github.com/nlebedevinc/moss-rose.nvim in sync with ports/neovim, so
+# Neovim users can install the colorscheme as "nlebedevinc/moss-rose.nvim".
+#
+# Pushes to main that touch ports/neovim update the mirror's main branch.
+# Version tags (v*) also tag the mirror, so plugin managers can pin releases.
+# The mirror is written with a deploy key: secret NVIM_MIRROR_KEY here, and the
+# matching public key added with write access to moss-rose.nvim.
+
+name: Neovim mirror
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ports/neovim/**"
+      - "LICENSE"
+      - ".github/workflows/neovim-mirror.yml"
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: neovim-mirror
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Load the deploy key
+        env:
+          NVIM_MIRROR_KEY: ${{ secrets.NVIM_MIRROR_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$NVIM_MIRROR_KEY" > ~/.ssh/mirror_key
+          chmod 600 ~/.ssh/mirror_key
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
+
+      - name: Copy the plugin into the mirror
+        run: |
+          git clone git@github.com:nlebedevinc/moss-rose.nvim.git mirror
+          find mirror -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R ports/neovim/. mirror/
+          cp LICENSE mirror/
+
+      - name: Commit and push
+        working-directory: mirror
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          # Commit as the author of the source commit.
+          GIT_AUTHOR_NAME="$(git -C .. log -1 --format=%an)"
+          GIT_AUTHOR_EMAIL="$(git -C .. log -1 --format=%ae)"
+          export GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Mirror already up to date."
+          else
+            git commit -q -m "Sync from nlebedevinc/moss-rose@${SOURCE_SHA::7}"
+            git push origin HEAD:main
+          fi
+          if [ "$REF_TYPE" = tag ] && ! git ls-remote --exit-code --tags origin "refs/tags/$REF_NAME" >/dev/null; then
+            git tag "$REF_NAME"
+            git push origin "refs/tags/$REF_NAME"
+          fi
