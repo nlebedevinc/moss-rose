@@ -3,9 +3,11 @@
 #   1. bump "version" in ports/vscode/package.json and commit
 #   2. git tag v0.3.0 && git push origin main v0.3.0
 #
-# The VS Code extension goes to the Visual Studio Marketplace (secret VSCE_PAT)
-# and Open VSX (secret OVSX_PAT). A marketplace whose secret is not set is
-# skipped. The .vsix and the Ghostty themes are attached to a GitHub Release.
+# The .vsix and the Ghostty themes are attached to a GitHub Release first. The
+# VS Code extension then goes to Open VSX (secret OVSX_PAT, skipped if unset)
+# and the Visual Studio Marketplace, which uses trusted publishing: no token,
+# but the publisher needs a Trusted Publishing policy naming this repository
+# and release.yml (marketplace.visualstudio.com/manage > Trusted Publishing).
 
 name: Release
 
@@ -15,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write  # lets the Marketplace verify this workflow (trusted publishing)
 
 concurrency:
   group: release
@@ -25,7 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.ref_name }}
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
       OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@v5
@@ -59,15 +61,7 @@ jobs:
         working-directory: ports/vscode
         run: |
           cp ../../LICENSE .
-          npx --yes @vscode/vsce@3 package --no-dependencies --out "../../moss-rose-${TAG#v}.vsix"
-
-      - name: Publish to the Visual Studio Marketplace
-        if: env.VSCE_PAT != ''
-        run: npx --yes @vscode/vsce@3 publish --no-dependencies --packagePath "moss-rose-${TAG#v}.vsix" --pat "$VSCE_PAT"
-
-      - name: Publish to Open VSX
-        if: env.OVSX_PAT != ''
-        run: npx --yes ovsx publish "moss-rose-${TAG#v}.vsix" --pat "$OVSX_PAT"
+          npx --yes @vscode/vsce@4.1 package --no-dependencies --out "../../moss-rose-${TAG#v}.vsix"
 
       - name: Create the GitHub Release
         env:
@@ -77,3 +71,10 @@ jobs:
             "moss-rose-${TAG#v}.vsix" \
             "ports/ghostty/themes/moss-rose#Ghostty theme: moss-rose" \
             "ports/ghostty/themes/moss-rose-light#Ghostty theme: moss-rose-light"
+
+      - name: Publish to Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx publish "moss-rose-${TAG#v}.vsix" --pat "$OVSX_PAT"
+
+      - name: Publish to the Visual Studio Marketplace
+        run: npx --yes @vscode/vsce@4.1 publish --oidc --no-dependencies --packagePath "moss-rose-${TAG#v}.vsix"
