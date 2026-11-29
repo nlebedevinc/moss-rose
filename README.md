@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Moss Rose logo" width="120">
+</p>
+
 <h1 align="center">Moss Rose</h1>
 
 <p align="center">
