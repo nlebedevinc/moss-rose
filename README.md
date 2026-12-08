@@ -6,7 +6,7 @@
 
 <p align="center">
   Muted rose and moss hues on quiet canvases.<br>
-  Dark and light, for Ghostty, VS Code and Neovim.
+  Dark and light, for Ghostty, iTerm2, VS Code and Neovim.
 </p>
 
 <p align="center">
@@ -51,6 +51,7 @@ git clone https://github.com/nlebedevinc/moss-rose.git ~/dev/moss-rose
 | App | Variants | Steps |
 |---|---|---|
 | Ghostty | `moss-rose`, `moss-rose-light` | [ports/ghostty](ports/ghostty/README.md) |
+| iTerm2 | Moss Rose, Moss Rose Light | [ports/iterm](ports/iterm/README.md) |
 | VS Code | Moss Rose, Moss Rose Light | [ports/vscode](ports/vscode/README.md) |
 | Neovim 0.9+ | `moss-rose` (follows `background`), `moss-rose-light` | Install [`nlebedevinc/moss-rose.nvim`](https://github.com/nlebedevinc/moss-rose.nvim) with your plugin manager |
 
