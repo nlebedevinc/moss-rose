@@ -1,13 +1,20 @@
 # Moss Rose for iTerm2
 
-From the repository root:
+Download and import both presets, no clone needed:
 
 ```sh
-open "ports/iterm/Moss Rose.itermcolors" "ports/iterm/Moss Rose Light.itermcolors"
+cd "$(mktemp -d)" && curl -fsSLO https://github.com/nlebedevinc/moss-rose/releases/latest/download/moss-rose-iterm2.zip && unzip -q moss-rose-iterm2.zip && open *.itermcolors
 ```
 
-iTerm2 imports both presets. Then pick one under **Settings > Profiles > Colors > Color
-Presets…**.
+Or download `moss-rose-iterm2.zip` from the
+[latest release](https://github.com/nlebedevinc/moss-rose/releases/latest) and double-click
+each `.itermcolors` file. From a clone of this repository:
+
+```sh
+open ports/iterm/*.itermcolors
+```
+
+Then pick a preset under **Settings > Profiles > Colors > Color Presets…**.
 
 To follow the system appearance, tick **Use different colors for light mode and dark
 mode** on the same tab. Choose **Moss Rose** with the *Dark Mode* side selected and
