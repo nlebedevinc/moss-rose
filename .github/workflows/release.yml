@@ -63,6 +63,12 @@ jobs:
           cp ../../LICENSE .
           npx --yes @vscode/vsce@4.1 package --no-dependencies --out "../../moss-rose-${TAG#v}.vsix"
 
+      # Release assets cannot have spaces in their names, and iTerm2 names a
+      # preset after its file, so the presets ship in a zip to keep their names.
+      - name: Zip the iTerm2 presets
+        working-directory: ports/iterm
+        run: zip -q ../../moss-rose-iterm2.zip "Moss Rose.itermcolors" "Moss Rose Light.itermcolors"
+
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,8 +77,7 @@ jobs:
             "moss-rose-${TAG#v}.vsix" \
             "ports/ghostty/themes/moss-rose#Ghostty theme: moss-rose" \
             "ports/ghostty/themes/moss-rose-light#Ghostty theme: moss-rose-light" \
-            "ports/iterm/Moss Rose.itermcolors#iTerm2 preset: Moss Rose" \
-            "ports/iterm/Moss Rose Light.itermcolors#iTerm2 preset: Moss Rose Light"
+            "moss-rose-iterm2.zip#iTerm2 presets: Moss Rose, Moss Rose Light"
 
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
