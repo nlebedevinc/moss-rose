@@ -55,6 +55,9 @@ git clone https://github.com/nlebedevinc/moss-rose.git ~/dev/moss-rose
 | VS Code | Moss Rose, Moss Rose Light | [ports/vscode](ports/vscode/README.md) |
 | Neovim 0.9+ | `moss-rose` (follows `background`), `moss-rose-light` | Install [`nlebedevinc/moss-rose.nvim`](https://github.com/nlebedevinc/moss-rose.nvim) with your plugin manager |
 
+Other terminals, such as kitty, Alacritty, WezTerm and Windows Terminal, can get both variants as
+Moss Rose and Moss Rose Light from [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes).
+
 ## The idea
 
 Muted rose and moss hues, set on quiet, neutral canvases.
